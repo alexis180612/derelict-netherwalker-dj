@@ -1,0 +1,32 @@
+Derelict DJ auxiliary model
+
+TinyCLIP-ViT-8M-16-Text-3M-YFCC15M
+Copyright (c) Microsoft Corporation. See TinyCLIP-LICENSE.txt for the MIT license.
+https://github.com/microsoft/Cream/tree/main/TinyCLIP
+https://github.com/microsoft/Cream/blob/main/TinyCLIP/LICENSE
+https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/tree/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c
+
+Original model.safetensors SHA-256
+9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc
+
+Local etiquetas.pt SHA-256
+18c541db4623a551020b6376e7ecb6144640abe5d61d3df3b73689f06c6c66e4
+
+Local adaptation
+
+The file retains the 10-layer ViT visual encoder with 16-bit weights and
+packed attention projections. The original text encoder produced one
+512-dimensional vector for each category by averaging nine English
+descriptions and normalizing the result. There are 18 gameplay categories
+and six rejection categories covering the desktop, browser, text, loading
+screens, photographs and noise.
+
+The app runs PyTorch on the CPU with 32-bit precision. It compares the
+full frame and a central crop against the stored vectors. Once the model
+is in place, inference runs locally without downloads, image uploads or
+additional text processing libraries.
+
+Labels are visual estimates. The original model had no Derelict-specific
+training. Transitions, combat and small notices can cause confusion.
+Derelict DJ discards suggestions when the two views disagree or the score
+is too low. Automatic training updates only derelict_net.pt.

@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "monitor": 1,
+  "ventana": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "fps": 6,
+  "ancho_maximo": 1280,
+  "volumen": 0.65,
+  "crossfade_s": 1.5,
+  "mostrar_vida": true,
+  "autoaprendizaje": true,
+  "vida_baja_pct": 25,
+  "recuperacion_pct": 35,
+  "combate_por_dano_s": 6,
+  "estabilidad_s": {
+    "interfaz": 0.33,
+    "ambiente": 1.25,
+    "salida": 1.25
+  },
+  "estimar_ambiente": true,
+  "catalogo": [
+    "Prologue",
+    "Thine King Weeps for Mercy",
+    "Battle of Tredem",
+    "An Opulent Pillaging of the Treacherous Goblin Encampment",
+    "Sea of Sirens",
+    "Eyes of Obscura",
+    "Servant to Instinct",
+    "Tavern",
+    "Frost Troll",
+    "Destiny Will Decide",
+    "Crystal Knight",
+    "The Elden Stav",
+    "For Princess Elizabeth, We Fly!",
+    "Army of Darkness",
+    "Crusades of the Elden Stav"
+  ],
+  "archivos": {},
+  "escenas": {
+    "vida_baja": {
+      "nombre": "Low health",
+      "tipo": "vida",
+      "prioridad": 88,
+      "canciones": [
+        "Servant to Instinct",
+        "Army of Darkness",
+        "Thine King Weeps for Mercy",
+        "Battle of Tredem",
+        "Frost Troll"
+      ],
+      "muestras": [
+        {
+          "modo": "vida",
+          "zona": [
+            0.079687,
+            0.186298,
+            0.182031,
+            0.004808
+          ],
+          "rgb": [
+            227,
+            114,
+            93
+          ],
+          "tolerancia": 42,
+          "cobertura": 0.9957,
+          "umbral": 0.76,
+          "ancla": "derelict",
+          "azul": [
+            120,
+            159,
+            184
+          ],
+          "verde": [
+            127,
+            150,
+            111
+          ],
+          "paso": 0.007309941520467836
+        }
+      ]
+    },
+    "jefe": {
+      "nombre": "Boss",
+      "tipo": "interfaz",
+      "prioridad": 85,
+      "canciones": [
+        "Thine King Weeps for Mercy",
+        "Army of Darkness",
+        "Crystal Knight",
+        "Frost Troll",
+        "Battle of Tredem"
+      ],
+      "muestras": []
+    },
+    "mapa": {
+      "nombre": "Map",
+      "tipo": "interfaz",
+      "prioridad": 96,
+      "canciones": [
+        "Prologue",
+        "Destiny Will Decide",
+        "Eyes of Obscura",
+        "Tavern",
+        "The Elden Stav"
+      ],
+      "muestras": []
+    },
+    "inventario": {
+      "nombre": "Inventory",
+      "tipo": "interfaz",
+      "prioridad": 95,
+      "canciones": [
+        "Destiny Will Decide",
+        "Prologue",
+        "Tavern",
+        "Eyes of Obscura",
+        "The Elden Stav"
+      ],
+      "muestras": []
+    },
+    "combate": {
+      "nombre": "Combat",
+      "tipo": "interfaz",
+      "prioridad": 70,
+      "canciones": [
+        "Battle of Tredem",
+        "An Opulent Pillaging of the Treacherous Goblin Encampment",
+        "Servant to Instinct",
+        "Army of Darkness",
+        "Thine King Weeps for Mercy"
+      ],
+      "muestras": []
+    },
+    "victoria": {
+      "nombre": "Victory",
+      "tipo": "interfaz",
+      "prioridad": 99,
+      "canciones": [
+        "For Princess Elizabeth, We Fly!",
+        "Crystal Knight",
+        "The Elden Stav",
+        "Tavern",
+        "Destiny Will Decide"
+      ],
+      "muestras": []
+    },
+    "muerte": {
+      "nombre": "Defeat",
+      "tipo": "interfaz",
+      "prioridad": 100,
+      "canciones": [
+        "Eyes of Obscura",
+        "Destiny Will Decide",
+        "Prologue",
+        "Army of Darkness",
+        "Thine King Weeps for Mercy"
+      ],
+      "muestras": []
+    },
+    "descanso": {
+      "nombre": "Rest / bonsai",
+      "tipo": "interfaz",
+      "prioridad": 93,
+      "canciones": [
+        "Tavern",
+        "Destiny Will Decide",
+        "Prologue",
+        "The Elden Stav",
+        "Sea of Sirens"
+      ],
+      "muestras": []
+    },
+    "horda": {
+      "nombre": "Horde",
+      "tipo": "interfaz",
+      "prioridad": 82,
+      "canciones": [
+        "Army of Darkness",
+        "An Opulent Pillaging of the Treacherous Goblin Encampment",
+        "Battle of Tredem",
+        "Servant to Instinct",
+        "Thine King Weeps for Mercy"
+      ],
+      "muestras": []
+    },
+    "emboscada": {
+      "nombre": "Ambush",
+      "tipo": "interfaz",
+      "prioridad": 81,
+      "canciones": [
+        "An Opulent Pillaging of the Treacherous Goblin Encampment",
+        "Battle of Tredem",
+        "Frost Troll",
+        "Servant to Instinct",
+        "Thine King Weeps for Mercy"
+      ],
+      "muestras": []
+    },
+    "bosque": {
+      "nombre": "Forest",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "The Elden Stav",
+        "Sea of Sirens",
+        "For Princess Elizabeth, We Fly!",
+        "Tavern"
+      ],
+      "muestras": []
+    },
+    "nieve": {
+      "nombre": "Snow",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Frost Troll",
+        "Crystal Knight",
+        "Sea of Sirens",
+        "The Elden Stav"
+      ],
+      "muestras": []
+    },
+    "agua": {
+      "nombre": "Water / coast",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Sea of Sirens",
+        "The Elden Stav",
+        "Crystal Knight",
+        "For Princess Elizabeth, We Fly!",
+        "Tavern"
+      ],
+      "muestras": []
+    },
+    "cristales": {
+      "nombre": "Crystal cavern",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Crystal Knight",
+        "Sea of Sirens",
+        "Frost Troll",
+        "The Elden Stav",
+        "Eyes of Obscura"
+      ],
+      "muestras": []
+    },
+    "ruinas": {
+      "nombre": "Rocky terrain / ruins",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Crystal Knight",
+        "The Elden Stav",
+        "Army of Darkness",
+        "Thine King Weeps for Mercy",
+        "Eyes of Obscura"
+      ],
+      "muestras": [
+        {
+          "modo": "ambiente",
+          "zona": [
+            0.237,
+            0.174,
+            0.468,
+            0.316
+          ],
+          "rgb": [
+            106,
+            109,
+            106
+          ],
+          "firma": [
+            0.0,
+            0.0,
+            6e-05,
+            0.00119,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.00057,
+            0.0,
+            0.0,
+            0.0,
+            0.00051,
+            0.00057,
+            0.0,
+            0.0,
+            6e-05,
+            6e-05,
+            0.0,
+            0.0,
+            0.00028,
+            0.0,
+            0.0,
+            0.00023,
+            0.00028,
+            0.0,
+            0.0,
+            0.17426,
+            0.03063,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.11892,
+            0.64097,
+            0.03142,
+            0.0
+          ],
+          "umbral": 0.88
+        }
+      ]
+    },
+    "oscuridad": {
+      "nombre": "Darkness",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Army of Darkness",
+        "Eyes of Obscura",
+        "Crystal Knight",
+        "Servant to Instinct"
+      ],
+      "muestras": []
+    },
+    "pueblo": {
+      "nombre": "Camp",
+      "tipo": "ambiente",
+      "prioridad": 30,
+      "canciones": [
+        "Tavern",
+        "The Elden Stav",
+        "Prologue",
+        "For Princess Elizabeth, We Fly!",
+        "Sea of Sirens"
+      ],
+      "muestras": []
+    },
+    "exploracion": {
+      "nombre": "Exploration",
+      "tipo": "base",
+      "prioridad": 0,
+      "canciones": [
+        "For Princess Elizabeth, We Fly!",
+        "The Elden Stav",
+        "Sea of Sirens",
+        "Crystal Knight",
+        "Tavern",
+        "Frost Troll",
+        "Battle of Tredem",
+        "Thine King Weeps for Mercy",
+        "An Opulent Pillaging of the Treacherous Goblin Encampment",
+        "Servant to Instinct",
+        "Army of Darkness",
+        "Prologue",
+        "Eyes of Obscura",
+        "Destiny Will Decide"
+      ],
+      "muestras": []
+    }
+  },
+  "estimar_jefe": true,
+  "rotacion_exploracion_s": 180,
+  "album": {
+    "title": "Odyssey of Respair",
+    "durations_s": {
+      "Prologue": 104,
+      "Thine King Weeps for Mercy": 165,
+      "Battle of Tredem": 249,
+      "An Opulent Pillaging of the Treacherous Goblin Encampment": 209,
+      "Sea of Sirens": 306,
+      "Eyes of Obscura": 78,
+      "Servant to Instinct": 257,
+      "Tavern": 246,
+      "Frost Troll": 234,
+      "Destiny Will Decide": 98,
+      "Crystal Knight": 353,
+      "The Elden Stav": 188,
+      "For Princess Elizabeth, We Fly!": 436,
+      "Army of Darkness": 472
+    }
+  }
+}

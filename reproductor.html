@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Derelict DJ · YouTube</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0c141b;--text:#f0f3ee;--muted:#a7b7bf;--line:#2a3b44;--accent:#86dec2;--gold:#f1ce98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1260px;margin:auto;padding:0 clamp(18px,4vw,64px)}
+header,.brand,.row,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:90px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.7px;font-size:22px}
+.brand svg{color:var(--accent)}
+#tipo{font-size:14px;color:var(--muted)}
+#tipo:before{content:'';display:inline-block;height:7px;width:7px;border-radius:50%;margin-right:9px;background:var(--accent);vertical-align:2px}
+.jugador{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(270px,1fr);gap:clamp(28px,4.5vw,62px);align-items:center;padding:clamp(28px,7vh,84px) 0 34px}
+#medio{aspect-ratio:16/9;min-height:200px;width:100%;background:#080e14}
+#medio iframe,#medio canvas{display:block;border:none;width:100%;height:100%}
+#medio canvas{object-fit:cover}
+.meta{margin-top:13px;font-size:14px;color:var(--muted)}
+#estado{color:var(--accent)}
+.meta a{white-space:nowrap}
+a{color:inherit;text-underline-offset:3px}
+a:hover,summary:hover{color:var(--accent)}
+p,h1{margin:0}
+#artista{color:var(--gold);font-size:17px}
+h1{margin:6px 0 24px;font:normal clamp(32px,3.7vw,52px)/1.06 Georgia,serif;letter-spacing:-.032em;text-wrap:balance;overflow-wrap:anywhere}
+h1.largo{font-size:clamp(26px,2.6vw,36px)}
+.row{padding:11px 0;font-size:15px;border-top:1px solid var(--line)}
+.row>span:first-child{color:var(--muted)}
+#escena{font-weight:600;text-align:right}
+#vital{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+#barra{height:4px;width:82px;background:var(--line);border-radius:5px}
+#barra i{display:block;height:100%;background:var(--accent);border-radius:5px}
+button{border:0;display:flex;justify-content:center;align-items:center;width:100%;min-height:49px;background:var(--accent);border-radius:7px;color:#0b2422;cursor:pointer;font:600 16px/1.3 "Segoe UI",Arial,sans-serif;margin:15px 0}
+button:enabled:hover{background:#aff2db}
+button:disabled{opacity:.65;cursor:default}
+button:before{content:"";width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;margin-right:4px}
+button.pausa:before{border:solid currentColor;border-width:0 4px;width:4px;height:14px;margin-right:11px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#aviso{font-size:14px;line-height:1.45;color:var(--muted)}
+#aviso.alerta{color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:21px 0 30px;font-size:14px;color:var(--muted);flex-wrap:wrap;align-items:baseline}
+footer details{max-width:680px}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details p{margin-top:12px}
+#consentir{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:860px){
+ main{max-width:730px}
+ header{height:65px}
+ .jugador{grid-template-columns:1fr;gap:20px;padding:18px 0}
+ .meta{margin-top:8px}
+ #artista{font-size:15px}
+ h1{margin:3px 0 15px}
+ .row{padding:8px 0}
+ footer{padding-top:16px}
+}
+@media(max-height:540px) and (min-width:680px){
+ header{height:52px}
+ .jugador{grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr);padding:14px 0;gap:22px;align-items:start}
+ #medio{max-height:72vh}
+ h1{font-size:29px;margin-bottom:12px}
+ .row{padding:6px 0}
+ button{margin:8px 0;min-height:41px}
+}
+</style>
+<script src="portada.js" defer></script>
+<script src="reproductor.js" defer></script>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand">
+   <svg width="32" height="35" viewBox="0 0 32 35" fill="none" aria-hidden="true"><path d="M2 15v6m7-12v17M16 3v29m7-21v14m7-11v7" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+   Derelict DJ
+  </div>
+  <span id="tipo">Connecting</span>
+ </header>
+ <section class="jugador" aria-label="Adaptive music">
+  <div>
+   <div id="medio"><canvas id="portada" width="1280" height="720" aria-label="A castle beside a moonlit lake"></canvas></div>
+   <div class="meta"><span id="estado" role="status">Connecting…</span>
+    <a id="externo" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a>
+   </div>
+  </div>
+  <div>
+   <p id="artista">Netherwalker</p>
+   <h1 id="titulo">Detecting scene…</h1>
+   <p class="row"><span>Scene</span><span id="escena">Waiting</span></p>
+   <p class="row"><span>Health</span><span id="vital"><span id="barra" hidden><i></i></span><span id="vida">No signal</span></span></p>
+   <button type="button" id="control" disabled>Enable YouTube</button>
+   <p id="aviso" aria-live="polite">The video changes with the scene. Keep it visible beside the game or on another monitor.</p>
+   <p id="consentir">By enabling automatic track changes, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and the <a href="#privacidad" id="verPrivacidad">privacy notice</a>.</p>
+  </div>
+ </section>
+ <footer>
+  <span id="fundido">Scene transitions</span>
+  <details id="privacidad">
+   <summary>Privacy and playback</summary>
+   <p>Derelict DJ analyzes your screen on this computer. When automatic learning is on, it saves samples locally in <code>dataset/</code>. This page receives the scene name, estimated health and selected track. It reports the current video and playback status to the local dashboard.</p>
+   <p>When you enable YouTube, the browser loads the YouTube player and plays videos for the current scene. YouTube and Google receive playback requests and data such as your IP address. They may use cookies as described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Derelict DJ does not save tracks or ask you to sign in.</p>
+   <p>By using the player, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>. Click Pause or close this page to stop playback. To stop screen capture as well, press Ctrl+C in the terminal.</p>
+  </details>
+ </footer>
+</main>
+</body>
+</html>

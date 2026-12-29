@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="derelict-enlaces" content="1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Derelict DJ · Fullscreen mode</title>
+<style>
+:root{color-scheme:dark;--tinta:#edf3ef;--menta:#86dec2;--suave:#afbec4;--borde:#2d3e49}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinta);background:#0c141b;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{margin:auto;max-width:1170px;padding:0 clamp(20px,4vw,60px)}
+header,.marca,.dato,.inferior{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:88px;border-bottom:1px solid var(--borde);font-size:14px;color:var(--suave)}
+.marca{font-size:21px;font-weight:700;letter-spacing:-.7px;color:var(--tinta)}
+.marca svg{color:var(--menta)}
+section{display:grid;grid-template-columns:1.48fr 1fr;align-items:center;gap:clamp(25px,4vw,55px);padding:clamp(26px,6vh,72px) 0 32px}
+figure,p,h1{margin:0}
+canvas{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--suave);margin-top:13px}
+#estado{color:var(--menta)}
+.artista{color:#f1ce98;letter-spacing:.02em}
+h1{font:normal clamp(29px,3.5vw,45px)/1.1 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:6px 0 24px}
+.largo{font-size:clamp(26px,2.5vw,36px)}
+.dato{border-top:1px solid var(--borde);padding:10px 0;font-size:15px;color:var(--suave)}
+.dato b{color:var(--tinta);text-align:right}
+a{color:inherit;text-underline-offset:3px}
+a:hover,summary:hover{color:var(--menta)}
+.boton,button{display:block;text-decoration:none;font:600 16px/1.4 "Segoe UI",Arial,sans-serif;text-align:center;border:none;width:100%;padding:14px;border-radius:7px;background:var(--menta);color:#102927;cursor:pointer;margin:13px 0}
+.boton:hover,button:hover{background:#a9f1d9;color:#102927}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f1ce98;outline-offset:5px}
+#indicacion,details,footer{font-size:14px;color:var(--suave)}
+details{border-block:1px solid var(--borde);padding:17px 0}
+summary{font-size:16px;color:var(--tinta);cursor:pointer;font-weight:600}
+li{margin:5px 0}
+code{overflow-wrap:anywhere;color:#d4e4eb}
+footer{margin:20px 0 32px}
+@media(max-width:810px){main{max-width:650px}header{height:68px}section{grid-template-columns:1fr;padding:22px 0;gap:18px}h1{margin:4px 0 12px}.dato{padding:7px 0}.marca{font-size:18px}}
+</style>
+<script src="portada.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+ <div class="marca"><svg width="32" height="35" viewBox="0 0 32 35" fill="none" aria-hidden="true"><path d="M2 15v6m7-12v17M16 3v29m7-21v14m7-11v7" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Derelict DJ</div>
+ <span id="modo">Fullscreen mode</span>
+</header>
+<section>
+ <figure>
+  <canvas id="portada" width="1280" height="720" aria-label="A castle in the moonlight"></canvas>
+  <figcaption class="inferior"><span id="estado" role="status">Connecting to the detector…</span>
+  <a id="destino" target="_blank" rel="noreferrer" data-activo="1" data-video="" hidden>Open suggested track ↗</a></figcaption>
+ </figure>
+ <div>
+  <p class="artista">Netherwalker</p>
+  <h1 id="titulo">Detecting scene…</h1>
+  <p class="dato"><span>Scene</span><b id="escena">Waiting</b></p>
+  <p class="dato"><span>Estimated health</span><b id="vida">No signal</b></p>
+  <a id="album" class="boton" target="_blank" rel="noreferrer" href="https://www.youtube.com/watch?v=OfzBVP_1tSQ">Open album on YouTube ↗</a>
+  <button type="button" id="detener" hidden>Stop automatic changes</button>
+  <p id="indicacion">To switch tracks automatically, click the Scene Links extension on this page. To play Odyssey of Respair in album order, open the album on YouTube.</p>
+ </div>
+</section>
+<details id="ayuda">
+ <summary>Set up automatic track changes in Chrome or Edge</summary>
+ <ol>
+  <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>. Turn on <b>Developer mode</b> and select <b>Load unpacked</b>.</li>
+  <li>Select the <code>enlaces_escena</code> folder inside DerelictDJ. You only need to install it once.</li>
+  <li>Return to this page and click <b>Derelict DJ · Scene Links</b> in the Extensions menu. It opens a YouTube tab and updates the link as the scene changes.</li>
+  <li>Leave both tabs open and return to Roblox. If YouTube prompts you, click Play. To stop automatic changes, use the button on this page or close the music tab.</li>
+ </ol>
+ <p>Each track change loads a new YouTube page. YouTube controls playback, ads and volume. The extension only opens links. It cannot crossfade tracks or read YouTube content.</p>
+</details>
+<footer>When automatic learning is on, Derelict DJ saves samples locally in <code>dataset/</code>. To stop detection, press Ctrl+C in the terminal. Adjust the volume on YouTube.</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const cliente = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,"0")).join("");
+const destino = el("destino");
+const eventos = new EventSource("eventos/" + cliente);
+let vinculado = false, album = false, fin = false;
+function informar(estado, actual="") {
+    el("estado").textContent = estado;
+    fetch("estado", {method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({cliente, estado, actual, aviso:""})}).catch(()=>{});
+}
+eventos.onmessage = ev => {
+    const d = JSON.parse(ev.data);
+    if (!d.video) return;
+    if (d.demo) el("modo").textContent = "Demo";
+    if (!vinculado && !album) el("estado").textContent = "Suggested track";
+    el("titulo").textContent = d.titulo;
+    el("titulo").classList.toggle("largo", d.titulo.length > 35);
+    el("escena").textContent = d.escena;
+    el("vida").textContent = d.vida == null ? "No signal" : d.vida+"%";
+    if (destino.dataset.video !== d.video) {
+        destino.href = "https://www.youtube.com/watch?v="+d.video;
+        destino.dataset.video = d.video;
+    }
+    destino.hidden = vinculado;
+};
+el("album").onclick = () => {
+    album = true;
+    informar("Album opened");
+    el("indicacion").textContent = "You can return to Roblox. YouTube will play the album in order. This page will still suggest tracks for each scene.";
+};
+destino.onclick = () => informar("Link opened manually",destino.dataset.video);
+document.addEventListener("derelict-enlace", ev => {
+    if (fin) return;
+    const {estado,video} = ev.detail;
+    vinculado = estado === "abierto";
+    destino.hidden = vinculado;
+    el("album").hidden = vinculado;
+    el("detener").hidden = !vinculado;
+    if (vinculado) {
+        informar("Link sent",video);
+        el("indicacion").textContent = "Keep both tabs open and return to your game. The extension will update the same YouTube tab. If the video pauses, click Play on YouTube.";
+        el("ayuda").open = false;
+    } else {
+        informar(estado === "error" ? "Link failed" : "Changes stopped");
+        el("indicacion").textContent = "Click the Scene Links extension on this page to reconnect.";
+        destino.dataset.activo = "1";
+    }
+});
+el("detener").onclick = () => { destino.dataset.activo = "0"; };
+function terminar() {
+    fin = true;
+    eventos.close();
+    destino.dataset.activo = "0";
+    el("estado").textContent = "Detector disconnected";
+    el("detener").hidden = true;
+    el("indicacion").textContent = "Restart Derelict DJ in the terminal. If you just reloaded the page, close the previous tab and wait a few seconds.";
+}
+eventos.addEventListener("fin", terminar);
+eventos.onerror = terminar;
+addEventListener("pagehide", () => { destino.dataset.activo="0"; eventos.close(); });
+</script>
+</body>
+</html>

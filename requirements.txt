@@ -1,0 +1,7 @@
+mss==10.2.0
+numpy>=2.1,<2.4
+opencv-python==4.11.0.86
+pygame==2.6.1
+pynput==1.8.1
+torch==2.10.0
+torchvision==0.25.0
